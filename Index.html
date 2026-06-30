@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Camera Capture</title>
+
+<style>
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    text-align:center;
+
+    margin-top:40px;
+
+}
+
+video,canvas{
+
+    width:320px;
+
+    border:1px solid #ccc;
+
+    border-radius:10px;
+
+}
+
+button{
+
+    margin-top:15px;
+
+    padding:10px 20px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Camera Permission Demo</h2>
+
+<video id="video" autoplay playsinline></video>
+
+<br>
+
+<button id="capture">Capture Photo</button>
+
+<br><br>
+
+<canvas id="canvas" width="320" height="240"></canvas>
+
+<script>
+
+const video = document.getElementById('video');
+
+const canvas = document.getElementById('canvas');
+
+const ctx = canvas.getContext('2d');
+
+navigator.mediaDevices.getUserMedia({ video: true })
+
+.then(stream => {
+
+    video.srcObject = stream;
+
+})
+
+.catch(err => {
+
+    alert("Camera permission denied.");
+
+});
+
+document.getElementById('capture').addEventListener('click', () => {
+
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+});
+
+</script>
+
+</body>
+
+</html>
